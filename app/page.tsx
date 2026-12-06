@@ -1,3 +1,4 @@
+import { Game } from '@/components/game/game'
 import { Hero } from '@/components/hero'
 import { ProjectDetails } from '@/components/project-details'
 
@@ -10,6 +11,7 @@ export default function Page() {
       </header>
       <main className="flex flex-1 flex-col">
         <Hero />
+        <Game />
         <ProjectDetails />
       </main>
       <footer className="border-t py-8 text-sm text-muted-foreground">

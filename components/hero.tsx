@@ -12,6 +12,12 @@ export function Hero() {
           A site where you get challenging questions about reasoning, logic and pattern detection
           &mdash; and every answer is graded.
         </p>
+        <a
+          href="#play"
+          className="inline-flex h-12 w-fit items-center rounded-lg bg-primary px-8 font-heading font-bold text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Play now
+        </a>
       </div>
       <PatternGrid />
     </section>
