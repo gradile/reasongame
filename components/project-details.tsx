@@ -1,6 +1,6 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 
-const PROJECT_URL = ''
+const PROJECT_URL = '#play'
 
 export function ProjectDetails() {
   return (
@@ -15,17 +15,13 @@ export function ProjectDetails() {
         </DetailItem>
         <DetailItem term="Why it matters">Just a site for entertainment purposes.</DetailItem>
         <DetailItem term="Where to see it">
-          {PROJECT_URL ? (
-            <a
-              href={PROJECT_URL}
-              className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4"
-            >
-              Visit reasoning-game
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
-          ) : (
-            <span>Link coming soon.</span>
-          )}
+          <a
+            href={PROJECT_URL}
+            className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4"
+          >
+            Right here on this page
+            <ArrowUp className="size-4" aria-hidden="true" />
+          </a>
         </DetailItem>
         <DetailItem term="Who made it">Gradile</DetailItem>
       </dl>
