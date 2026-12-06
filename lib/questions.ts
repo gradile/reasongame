@@ -323,8 +323,24 @@ export function shuffle<T>(items: T[]): T[] {
   return copy
 }
 
+const lastSeenOrder = new Map<string, string>()
+
+function shuffleUnlike<T>(items: T[], key: string, toSignature: (items: T[]) => string): T[] {
+  const previous = lastSeenOrder.get(key)
+  let result = shuffle(items)
+  while (items.length > 1 && toSignature(result) === previous) {
+    result = shuffle(items)
+  }
+  lastSeenOrder.set(key, toSignature(result))
+  return result
+}
+
 function shuffleOptions(question: Question): Question {
-  const order = shuffle(question.options.map((_, i) => i))
+  const order = shuffleUnlike(
+    question.options.map((_, i) => i),
+    `options:${question.id}`,
+    (o) => o.join(','),
+  )
   return {
     ...question,
     options: order.map((i) => question.options[i]),
@@ -335,5 +351,8 @@ function shuffleOptions(question: Question): Question {
 export function buildRound(previousSet: number | null): { setIndex: number; questions: Question[] } {
   const choices = QUESTION_SETS.map((_, i) => i).filter((i) => i !== previousSet)
   const setIndex = choices[Math.floor(Math.random() * choices.length)]
-  return { setIndex, questions: shuffle(QUESTION_SETS[setIndex]).map(shuffleOptions) }
+  const ordered = shuffleUnlike(QUESTION_SETS[setIndex], `set:${setIndex}`, (qs) =>
+    qs.map((q) => q.id).join(','),
+  )
+  return { setIndex, questions: ordered.map(shuffleOptions) }
 }
