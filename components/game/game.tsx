@@ -20,6 +20,8 @@ export function Game() {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<AnswerRecord[]>([])
   const lastSetRef = useRef<number | null>(null)
+  const [bestScore, setBestScore] = useState<number | null>(null)
+  const [previousBest, setPreviousBest] = useState<number | null>(null)
 
   function start() {
     const round = buildRound(lastSetRef.current)
@@ -36,6 +38,9 @@ export function Game() {
 
   function handleNext() {
     if (index + 1 >= questions.length) {
+      const score = answers.filter((a) => a.correct).length
+      setPreviousBest(bestScore)
+      setBestScore((best) => (best === null ? score : Math.max(best, score)))
       setPhase('finished')
     } else {
       setIndex((i) => i + 1)
@@ -62,7 +67,7 @@ export function Game() {
           onNext={handleNext}
         />
       )}
-      {phase === 'finished' && <GameResults answers={answers} onRestart={start} />}
+      {phase === 'finished' && <GameResults answers={answers} previousBest={previousBest} onRestart={start} />}
     </section>
   )
 }

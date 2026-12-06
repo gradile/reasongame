@@ -1,16 +1,26 @@
 import { CATEGORIES } from '@/lib/questions'
 import type { AnswerRecord } from '@/components/game/game'
 
+function bestScoreMessage(score: number, total: number, previousBest: number | null) {
+  if (previousBest === null) return { highlight: true, text: `First round done. Your best score is now ${score}/${total}.` }
+  if (score > previousBest) return { highlight: true, text: `New best score! You beat your previous best of ${previousBest}/${total}.` }
+  if (score === previousBest) return { highlight: false, text: `You matched your best score of ${previousBest}/${total}.` }
+  return { highlight: false, text: `Your best score is ${previousBest}/${total}. Play again to beat it.` }
+}
+
 export function GameResults({
   answers,
+  previousBest,
   onRestart,
 }: {
   answers: AnswerRecord[]
+  previousBest: number | null
   onRestart: () => void
 }) {
   const score = answers.filter((a) => a.correct).length
   const total = answers.length
   const percent = total ? Math.round((score / total) * 100) : 0
+  const best = bestScoreMessage(score, total, previousBest)
 
   return (
     <div className="flex flex-col gap-10">
@@ -24,6 +34,16 @@ export function GameResults({
             <span className="text-primary-foreground/50">/{total}</span>
           </p>
           <p className="text-primary-foreground/80">{percent}% correct</p>
+          <p
+            role="status"
+            className={
+              best.highlight
+                ? 'mt-2 w-fit rounded-md bg-primary-foreground px-3 py-1.5 font-heading font-bold text-primary'
+                : 'mt-2 font-heading font-bold text-primary-foreground'
+            }
+          >
+            {best.text}
+          </p>
         </div>
         <button
           type="button"
