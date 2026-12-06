@@ -1,4 +1,4 @@
-import { CATEGORIES, QUESTIONS, SECONDS_PER_QUESTION } from '@/lib/questions'
+import { CATEGORIES, QUESTIONS_PER_ROUND, SECONDS_PER_QUESTION } from '@/lib/questions'
 
 export function GameIntro({ onStart }: { onStart: () => void }) {
   return (
@@ -8,7 +8,7 @@ export function GameIntro({ onStart }: { onStart: () => void }) {
           Ready?
         </p>
         <p className="font-heading text-3xl font-bold text-balance md:text-4xl">
-          {QUESTIONS.length} questions. {SECONDS_PER_QUESTION} seconds each. One final score.
+          {QUESTIONS_PER_ROUND} questions. {SECONDS_PER_QUESTION} seconds each. One final score.
         </p>
         <ul className="flex flex-wrap gap-2" aria-label="Categories">
           {CATEGORIES.map((c) => (

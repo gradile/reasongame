@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { QUESTIONS, shuffle, type Question } from '@/lib/questions'
+import { useRef, useState } from 'react'
+import { buildRound, type Question } from '@/lib/questions'
 import { GameIntro } from '@/components/game/game-intro'
 import { QuestionCard } from '@/components/game/question-card'
 import { GameResults } from '@/components/game/game-results'
@@ -19,9 +19,12 @@ export function Game() {
   const [questions, setQuestions] = useState<Question[]>([])
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<AnswerRecord[]>([])
+  const lastSetRef = useRef<number | null>(null)
 
   function start() {
-    setQuestions(shuffle(QUESTIONS))
+    const round = buildRound(lastSetRef.current)
+    lastSetRef.current = round.setIndex
+    setQuestions(round.questions)
     setIndex(0)
     setAnswers([])
     setPhase('playing')
