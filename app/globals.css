@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Palette: navy (primary), white, cool off-white, slate gray */
+:root {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.24 0.07 265);
+  --card: oklch(0.975 0.006 265);
+  --card-foreground: oklch(0.24 0.07 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.07 265);
+  --primary: oklch(0.3 0.11 265);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.975 0.006 265);
+  --secondary-foreground: oklch(0.3 0.11 265);
+  --muted: oklch(0.975 0.006 265);
+  --muted-foreground: oklch(0.5 0.03 265);
+  --accent: oklch(0.93 0.02 265);
+  --accent-foreground: oklch(0.3 0.11 265);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.015 265);
+  --input: oklch(0.91 0.015 265);
+  --ring: oklch(0.3 0.11 265);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
