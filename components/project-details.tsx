@@ -1,6 +1,6 @@
-import { ArrowUp } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
-const PROJECT_URL = '#play'
+const PROJECT_URL = 'https://reasongame.vercel.app'
 
 export function ProjectDetails() {
   return (
@@ -19,8 +19,8 @@ export function ProjectDetails() {
             href={PROJECT_URL}
             className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4"
           >
-            Right here on this page
-            <ArrowUp className="size-4" aria-hidden="true" />
+            reasongame.vercel.app
+            <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </DetailItem>
         <DetailItem term="Who made it">Gradile</DetailItem>
