@@ -7,6 +7,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://reasongame.vercel.app'),
   title: 'reasoning-game — by Gradile',
   description:
     'Challenging, graded questions about reasoning, logic and pattern detection. Made by Gradile for entertainment.',
